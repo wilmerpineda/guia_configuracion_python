@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de ambiente de trabajo | Seminario de Programación</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d8dee9;
+      --brand: #7a1f2b;
+      --brand-strong: #5e1721;
+      --accent: #0f766e;
+      --accent-soft: #e6fffb;
+      --warn: #a16207;
+      --warn-soft: #fffbeb;
+      --code-bg: #111827;
+      --code-ink: #e5e7eb;
+      --shadow: 0 14px 40px rgba(23, 32, 42, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background: #eef2f7;
+      border: 1px solid #dce3ec;
+      border-radius: 4px;
+      color: #273444;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95em;
+      padding: 0.08rem 0.28rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border-radius: var(--radius);
+      color: var(--code-ink);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      margin: 1rem 0 0;
+      overflow-x: auto;
+      padding: 1rem;
+      white-space: pre;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(94, 23, 33, 0.94), rgba(15, 118, 110, 0.84)),
+        url("assets/logo-uec.png") right 2rem top 1.5rem / 120px auto no-repeat;
+      color: #ffffff;
+      padding: 2rem 1.25rem 2.6rem;
+    }
+
+    .hero-inner,
+    .layout,
+    .footer-inner {
+      margin: 0 auto;
+      max-width: 1180px;
+    }
+
+    .brand-row {
+      align-items: center;
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .brand-row img {
+      background: #ffffff;
+      border-radius: 6px;
+      height: 64px;
+      padding: 0.45rem;
+      width: auto;
+    }
+
+    .brand-row span {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      line-height: 1.05;
+      margin: 0;
+      max-width: 920px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.16rem;
+      margin: 1rem 0 0;
+      max-width: 780px;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+
+    .quick-actions a {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      color: #ffffff;
+      padding: 0.55rem 0.9rem;
+    }
+
+    .layout {
+      align-items: start;
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 280px minmax(0, 1fr);
+      padding: 1.25rem;
+    }
+
+    .toc {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      position: sticky;
+      top: 1rem;
+    }
+
+    .toc h2 {
+      font-size: 0.95rem;
+      margin: 0 0 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .toc a {
+      border-radius: 6px;
+      color: var(--ink);
+      display: block;
+      font-weight: 600;
+      padding: 0.42rem 0.5rem;
+    }
+
+    .toc a:hover {
+      background: #f0f3f8;
+      text-decoration: none;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      padding: clamp(1.1rem, 2.2vw, 2rem);
+    }
+
+    h2 {
+      color: var(--brand-strong);
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      line-height: 1.2;
+      margin: 0 0 0.9rem;
+    }
+
+    h3 {
+      color: #243447;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      margin: 1.4rem 0 0.55rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 1rem 0 0.35rem;
+    }
+
+    p {
+      margin: 0.65rem 0;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin: 0.35rem 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .card h3:first-child,
+    .card h4:first-child {
+      margin-top: 0;
+    }
+
+    .note,
+    .warning,
+    .ok {
+      border-radius: var(--radius);
+      margin: 1rem 0;
+      padding: 0.9rem 1rem;
+    }
+
+    .note {
+      background: #eef6ff;
+      border-left: 4px solid #2563eb;
+    }
+
+    .warning {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+    }
+
+    .ok {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+
+    .badge {
+      background: #f0f3f8;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.15rem 0.25rem 0.15rem 0;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps > li {
+      border-top: 1px solid var(--line);
+      counter-increment: step;
+      margin: 0;
+      padding: 1rem 0 1rem 2.6rem;
+      position: relative;
+    }
+
+    .steps > li:first-child {
+      border-top: 0;
+    }
+
+    .steps > li::before {
+      align-items: center;
+      background: var(--brand);
+      border-radius: 50%;
+      color: #ffffff;
+      content: counter(step);
+      display: flex;
+      font-size: 0.9rem;
+      font-weight: 800;
+      height: 1.8rem;
+      justify-content: center;
+      left: 0;
+      position: absolute;
+      top: 1rem;
+      width: 1.8rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 1rem;
+      min-width: 720px;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f3f8;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 0.6rem;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      align-items: start;
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: 1.2rem 1fr;
+      margin: 0;
+    }
+
+    .checklist li::before {
+      color: var(--accent);
+      content: "✓";
+      font-weight: 800;
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .hero,
+      .toc {
+        box-shadow: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .toc {
+        margin-bottom: 1rem;
+        position: static;
+      }
+
+      section {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand-row">
+          <img src="assets/logo-uec.png" alt="Logo Universidad Externado de Colombia">
+          <span>Seminario de Programación · Maestría en Inteligencia de Negocios</span>
+        </div>
+        <h1>Guía de configuración del ambiente de trabajo</h1>
+        <p>
+          Ruta práctica para instalar Python, Git, VS Code, Poetry y GitHub en Windows y macOS antes de empezar el curso.
+        </p>
+        <nav class="quick-actions" aria-label="Accesos rápidos">
+          <a href="#checklist">Checklist</a>
+          <a href="#windows">Windows</a>
+          <a href="#mac">Mac</a>
+          <a href="#vscode">VS Code</a>
+          <a href="#poetry">Poetry</a>
+          <a href="#github">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Tabla de contenido">
+        <h2>Contenido</h2>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#checklist">Checklist inicial</a>
+        <a href="#windows">Instalación en Windows</a>
+        <a href="#mac">Instalación en macOS</a>
+        <a href="#vscode">Python en VS Code</a>
+        <a href="#poetry">Uso básico de Poetry</a>
+        <a href="#github">Cuenta y repositorios en GitHub</a>
+        <a href="#diagnostico">Diagnóstico de errores comunes</a>
+        <a href="#entrega">Evidencia para clase</a>
+        <a href="#referencias">Referencias oficiales</a>
+      </aside>
+
+      <main>
+        <section id="objetivo">
+          <h2>Objetivo</h2>
+          <p>
+            Al terminar esta guía, cada estudiante debe poder abrir una terminal, confirmar que Python funciona,
+            crear un proyecto con Poetry, abrirlo en Visual Studio Code, seleccionar el intérprete correcto y subir
+            el proyecto a un repositorio de GitHub.
+          </p>
+          <div class="ok">
+            <strong>Regla del curso:</strong> cada proyecto debe tener ambiente virtual propio. No trabajaremos instalando
+            paquetes globalmente con <code>pip install</code> sin control.
+          </div>
+          <p>
+            Recomendación de versión: instalar una versión estable y soportada de Python 3. Para el curso, Python
+            3.11 o 3.12 suele ser una elección conservadora por compatibilidad con librerías de datos. Si ya tienes
+            Python 3.10 o superior y todo funciona, no es obligatorio reinstalar.
+          </p>
+        </section>
+
+        <section id="checklist">
+          <h2>Checklist inicial</h2>
+          <div class="grid three">
+            <div class="card">
+              <h3>Herramientas</h3>
+              <ul class="checklist">
+                <li>Python 3 instalado y visible desde la terminal.</li>
+                <li>Visual Studio Code instalado.</li>
+                <li>Extensión oficial de Python en VS Code.</li>
+                <li>Git instalado.</li>
+                <li>Poetry instalado.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Cuentas</h3>
+              <ul class="checklist">
+                <li>Cuenta personal de GitHub creada.</li>
+                <li>Correo de GitHub verificado.</li>
+                <li>Autenticación de dos factores activada.</li>
+                <li>Nombre y correo de Git configurados en el computador.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Validación</h3>
+              <ul class="checklist">
+                <li><code>python --version</code> o <code>py --version</code> responde.</li>
+                <li><code>git --version</code> responde.</li>
+                <li><code>poetry --version</code> responde.</li>
+                <li>VS Code muestra el intérprete del proyecto.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="windows">
+          <h2>Instalación en Windows</h2>
+          <ol class="steps">
+            <li>
+              <strong>Instala Python desde la fuente oficial.</strong>
+              Entra a <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org/downloads/windows</a>
+              y descarga el instalador estable de 64 bits.
+              <div class="warning">
+                En la primera pantalla del instalador marca <strong>Add Python to PATH</strong>. Si no lo haces, Windows
+                puede instalar Python correctamente, pero la terminal y VS Code no lo encontrarán.
+              </div>
+            </li>
+            <li>
+              <strong>Verifica Python en PowerShell.</strong>
+              Cierra y vuelve a abrir PowerShell después de instalar.
+              <pre><code>py --version
+python --version
+py -m pip --version</code></pre>
+              Si <code>python</code> abre Microsoft Store, ve a <strong>Configuración &gt; Apps &gt; Configuración avanzada de apps &gt; Alias de ejecución de apps</strong>
+              y desactiva los alias de Python de Microsoft Store.
+            </li>
+            <li>
+              <strong>Instala Git para Windows.</strong>
+              Descarga Git desde <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>.
+              Puedes aceptar las opciones por defecto. Al final, abre PowerShell y valida:
+              <pre><code>git --version</code></pre>
+            </li>
+            <li>
+              <strong>Instala Visual Studio Code.</strong>
+              Descárgalo desde <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>.
+              Durante la instalación, marca la opción para agregar VS Code al PATH si aparece.
+            </li>
+            <li>
+              <strong>Instala Poetry.</strong>
+              Ejecuta este comando en PowerShell:
+              <pre><code>(Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | py -</code></pre>
+              Cierra y abre PowerShell. Luego valida:
+              <pre><code>poetry --version</code></pre>
+              Si el comando no aparece, revisa la sección de diagnóstico.
+            </li>
+          </ol>
+        </section>
+
+        <section id="mac">
+          <h2>Instalación en macOS</h2>
+          <ol class="steps">
+            <li>
+              <strong>Instala Python desde python.org.</strong>
+              Descarga el instalador universal para macOS desde
+              <a href="https://www.python.org/downloads/macos/" target="_blank" rel="noopener">python.org/downloads/macos</a>.
+              Al terminar, abre Terminal.
+              <pre><code>python3 --version
+python3 -m pip --version</code></pre>
+              macOS puede traer un Python del sistema. No lo borres ni lo modifiques; instala y usa el Python de usuario.
+            </li>
+            <li>
+              <strong>Instala herramientas de línea de comandos de Apple si Git no existe.</strong>
+              Prueba:
+              <pre><code>git --version</code></pre>
+              Si macOS solicita instalar Command Line Tools, acepta. También puedes ejecutar:
+              <pre><code>xcode-select --install</code></pre>
+            </li>
+            <li>
+              <strong>Instala Visual Studio Code.</strong>
+              Descárgalo desde <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>
+              y arrástralo a la carpeta Aplicaciones.
+            </li>
+            <li>
+              <strong>Instala Poetry.</strong>
+              Ejecuta en Terminal:
+              <pre><code>curl -sSL https://install.python-poetry.org | python3 -</code></pre>
+              Cierra y abre Terminal. Luego valida:
+              <pre><code>poetry --version</code></pre>
+            </li>
+          </ol>
+        </section>
+
+        <section id="vscode">
+          <h2>Configurar Python en VS Code</h2>
+          <p>
+            Instalar Python no basta. VS Code debe saber qué intérprete usar para cada proyecto.
+          </p>
+          <ol class="steps">
+            <li>
+              <strong>Instala extensiones.</strong>
+              Abre VS Code, entra a Extensions y busca:
+              <span class="badge">Python</span>
+              <span class="badge">Pylance</span>
+              <span class="badge">Jupyter</span>
+              Instala las extensiones publicadas por Microsoft.
+            </li>
+            <li>
+              <strong>Abre la carpeta del proyecto, no solo un archivo.</strong>
+              Usa <strong>File &gt; Open Folder</strong>. VS Code detecta mejor ambientes cuando trabajas desde la carpeta raíz.
+            </li>
+            <li>
+              <strong>Selecciona el intérprete.</strong>
+              Presiona <code>Ctrl + Shift + P</code> en Windows o <code>Cmd + Shift + P</code> en macOS.
+              Busca <strong>Python: Select Interpreter</strong> y escoge el intérprete del ambiente virtual del proyecto.
+            </li>
+            <li>
+              <strong>Confirma en la barra inferior.</strong>
+              VS Code debe mostrar una versión de Python en la esquina inferior derecha. Si el proyecto usa Poetry, debe apuntar
+              al ambiente virtual creado por Poetry.
+            </li>
+          </ol>
+          <div class="note">
+            Si VS Code no detecta el ambiente de Poetry, ejecuta <code>poetry env info --path</code>, copia la ruta y úsala al seleccionar
+            intérprete con la opción <strong>Enter interpreter path</strong>.
+          </div>
+        </section>
+
+        <section id="poetry">
+          <h2>Uso básico de Poetry</h2>
+          <p>
+            Poetry administra el archivo <code>pyproject.toml</code>, resuelve dependencias y crea un ambiente virtual aislado.
+          </p>
+          <div class="grid two">
+            <div class="card">
+              <h3>Crear un proyecto nuevo</h3>
+              <pre><code>poetry new analitica-clientes
+cd analitica-clientes
+poetry add pandas numpy
+poetry add --group dev pytest black ruff
+poetry run python --version</code></pre>
+            </div>
+            <div class="card">
+              <h3>Usar Poetry en una carpeta existente</h3>
+              <pre><code>mkdir mi-proyecto
+cd mi-proyecto
+poetry init
+poetry add pandas
+poetry run python main.py</code></pre>
+            </div>
+          </div>
+
+          <h3>Comandos esenciales</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Comando</th>
+                  <th>Para qué sirve</th>
+                  <th>Cuándo usarlo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>poetry add pandas</code></td>
+                  <td>Instala una dependencia del proyecto.</td>
+                  <td>Cuando el código necesita una librería para funcionar.</td>
+                </tr>
+                <tr>
+                  <td><code>poetry add --group dev pytest</code></td>
+                  <td>Instala una dependencia solo de desarrollo.</td>
+                  <td>Para pruebas, formato, linting o notebooks auxiliares.</td>
+                </tr>
+                <tr>
+                  <td><code>poetry install</code></td>
+                  <td>Instala lo declarado en <code>pyproject.toml</code> y <code>poetry.lock</code>.</td>
+                  <td>Después de clonar un repositorio del curso.</td>
+                </tr>
+                <tr>
+                  <td><code>poetry run python archivo.py</code></td>
+                  <td>Ejecuta Python dentro del ambiente virtual.</td>
+                  <td>Cuando no quieres activar manualmente el ambiente.</td>
+                </tr>
+                <tr>
+                  <td><code>poetry env info</code></td>
+                  <td>Muestra información del ambiente virtual.</td>
+                  <td>Para diagnosticar rutas e intérpretes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warning">
+            El archivo <code>poetry.lock</code> debe subirse a Git. Ese archivo permite que tus compañeros y el profesor instalen
+            las mismas versiones de dependencias.
+          </div>
+        </section>
+
+        <section id="github">
+          <h2>Cuenta y repositorios en GitHub</h2>
+          <ol class="steps">
+            <li>
+              <strong>Crea tu cuenta.</strong>
+              Entra a <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>, registra tu correo
+              principal y verifica el correo cuando GitHub lo solicite.
+            </li>
+            <li>
+              <strong>Activa seguridad básica.</strong>
+              Configura autenticación de dos factores desde la configuración de seguridad de GitHub.
+            </li>
+            <li>
+              <strong>Configura Git en tu computador.</strong>
+              Usa el mismo nombre y correo que quieres asociar a tus commits:
+              <pre><code>git config --global user.name "Tu Nombre"
+git config --global user.email "tu_correo@example.com"
+git config --global init.defaultBranch main</code></pre>
+            </li>
+            <li>
+              <strong>Crea un repositorio de prueba.</strong>
+              En GitHub, crea un repositorio llamado <code>seminario-programacion-ambiente</code>. Luego, desde tu carpeta local:
+              <pre><code>git init
+git add .
+git commit -m "Configura proyecto inicial"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/seminario-programacion-ambiente.git
+git push -u origin main</code></pre>
+            </li>
+          </ol>
+          <div class="note">
+            Si GitHub pide autenticación al hacer <code>git push</code>, usa el flujo recomendado por Git Credential Manager
+            en Windows o macOS. No pegues contraseñas personales en la terminal.
+          </div>
+        </section>
+
+        <section id="diagnostico">
+          <h2>Diagnóstico de errores comunes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Causa probable</th>
+                  <th>Qué revisar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>python</code> no se reconoce en Windows.</td>
+                  <td>Python no quedó en el PATH o la terminal estaba abierta antes de instalar.</td>
+                  <td>Cierra PowerShell, vuelve a abrirlo y prueba <code>py --version</code>. Si funciona, usa <code>py</code> para instalar Poetry.</td>
+                </tr>
+                <tr>
+                  <td><code>python</code> abre Microsoft Store.</td>
+                  <td>Alias de ejecución de Windows activo.</td>
+                  <td>Desactiva los alias de Python en Configuración de Windows y usa el instalador de python.org.</td>
+                </tr>
+                <tr>
+                  <td><code>poetry</code> no se reconoce.</td>
+                  <td>La carpeta de scripts de Poetry no está en el PATH.</td>
+                  <td>Reinicia terminal. En Windows suele estar en <code>%APPDATA%\Python\Scripts</code>. En macOS revisa <code>~/.local/bin</code>.</td>
+                </tr>
+                <tr>
+                  <td>VS Code ejecuta otro Python.</td>
+                  <td>No se seleccionó el intérprete del proyecto.</td>
+                  <td>Usa <strong>Python: Select Interpreter</strong> y confirma la ruta con <code>poetry env info --path</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>ModuleNotFoundError</code> aunque instalé la librería.</td>
+                  <td>Instalaste el paquete en un ambiente distinto al que ejecuta VS Code.</td>
+                  <td>Instala con <code>poetry add paquete</code> y ejecuta con <code>poetry run python</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>git push</code> falla por permisos.</td>
+                  <td>No hay sesión válida con GitHub o el repositorio remoto no corresponde.</td>
+                  <td>Revisa <code>git remote -v</code> y autentica con el navegador cuando Git Credential Manager lo pida.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="entrega">
+          <h2>Evidencia para la primera clase</h2>
+          <p>
+            Antes de iniciar el trabajo técnico, cada estudiante debería poder mostrar una captura o salida de terminal con:
+          </p>
+          <pre><code>python --version
+git --version
+poetry --version
+git config --global user.name
+git config --global user.email</code></pre>
+          <p>
+            Además, debe tener un repositorio de prueba en GitHub con un proyecto creado por Poetry y abierto correctamente en VS Code.
+          </p>
+        </section>
+
+        <section id="referencias">
+          <h2>Referencias oficiales</h2>
+          <ul>
+            <li><a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener">Python Docs: Using Python on Windows</a></li>
+            <li><a href="https://docs.python.org/3/using/mac.html" target="_blank" rel="noopener">Python Docs: Using Python on macOS</a></li>
+            <li><a href="https://python-poetry.org/docs/" target="_blank" rel="noopener">Poetry Documentation</a></li>
+            <li><a href="https://code.visualstudio.com/docs/python/environments" target="_blank" rel="noopener">VS Code Docs: Python environments</a></li>
+            <li><a href="https://docs.github.com/get-started/onboarding/getting-started-with-your-github-account" target="_blank" rel="noopener">GitHub Docs: Getting started with your account</a></li>
+            <li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup" target="_blank" rel="noopener">Pro Git Book: First-Time Git Setup</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <p>Universidad Externado de Colombia · Seminario de Programación · Guía preparada para el inicio del curso.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
